@@ -3,38 +3,39 @@ import { useState } from "react";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 
-function SearchBox() {
+function SearchBox({ onSearch }) {
   const [city, setCity] = useState("");
-
-  const handleChange = (event) => {
-    setCity(event.target.value);
-  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (city.trim() === "") {
-      alert("Please enter a city name");
+    const trimmedCity = city.trim();
+
+    if (trimmedCity.length < 2) {
+      alert("Please enter a valid city name");
       return;
     }
 
-    alert(`Searching weather for ${city}`);
+    onSearch(trimmedCity);
     setCity("");
   };
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2>Search Weather</h2>
-
       <TextField
+        fullWidth
         label="Enter City Name"
         variant="outlined"
         value={city}
-        onChange={handleChange}
+        onChange={(event) => setCity(event.target.value)}
       />
 
-      <Button type="submit" variant="contained">
-        Search
+      <Button
+        type="submit"
+        variant="contained"
+        sx={{ mt: 2 }}
+      >
+        Search Weather
       </Button>
     </form>
   );
