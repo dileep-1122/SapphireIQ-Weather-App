@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 
 import {
@@ -33,7 +34,11 @@ function App() {
       ]);
 
     } catch (error) {
-      setError(error.message);
+      if (error.message.includes('404')) {
+        setError('City not found. Please enter a valid city name.');
+      } else {
+        setError('Something went wrong. Please try again.');
+      }
 
     } finally {
       setLoading(false);
@@ -41,15 +46,23 @@ function App() {
   };
 
   return (
-    <Container maxWidth="sm">
+    <Container
+  maxWidth={false}
+  sx={{
+    minHeight: '100vh',
+    width: '100%',
+    py: 5,
+    background: 'linear-gradient(135deg, #ffc837 0%, #ff8008 100%)',
+    boxSizing: 'border-box',
+  }}
+>
+      <Box sx={{ textAlign: 'center', mt: 3 }}>
 
-      <Box sx={{ textAlign: 'center', mt: 5 }}>
-
-        <Typography variant="h3">
+        <Typography variant="h3" color="white" fontWeight="bold">
           Weather App
         </Typography>
 
-        <Typography variant="h5" sx={{ mt: 3, mb: 2 }}>
+        <Typography variant="h5" sx={{ mt: 3, mb: 2 }} color="white">
           Search Weather
         </Typography>
 
@@ -58,30 +71,26 @@ function App() {
           loading={loading}
         />
 
-        {/* Loading Indicator */}
         {loading && (
           <Box sx={{ mt: 3 }}>
-            <CircularProgress />
-
-            <Typography sx={{ mt: 1 }}>
+            <CircularProgress sx={{ color: 'white' }} />
+            <Typography sx={{ mt: 1 }} color="white">
               Loading weather data...
             </Typography>
           </Box>
         )}
 
-        {/* Error Message */}
         {error && (
-          <Typography color="error" sx={{ mt: 2 }}>
+          <Typography color="white" sx={{ mt: 2 }}>
             {error}
           </Typography>
         )}
 
-        {/* Weather Information and Dynamic Message */}
         {!loading && !error && weather && (
           <>
             <InfoBox weather={weather} />
 
-            <Typography sx={{ mt: 2 }} variant="h6">
+            <Typography sx={{ mt: 2 }} variant="h6" color="white">
               {weather.temperature > 30
                 ? 'It is hot today! Stay hydrated.'
                 : weather.temperature < 20
@@ -91,25 +100,21 @@ function App() {
           </>
         )}
 
-        {/* Search History */}
         {searchHistory.length > 0 && (
           <Box sx={{ mt: 3 }}>
-
-            <Typography variant="h5">
+            <Typography variant="h5" color="white">
               Search History
             </Typography>
 
             {searchHistory.map((city, index) => (
-              <Typography key={index} sx={{ mt: 1 }}>
+              <Typography key={index} sx={{ mt: 1 }} color="white">
                 {index + 1}. {city}
               </Typography>
             ))}
-
           </Box>
         )}
 
       </Box>
-
     </Container>
   );
 }
