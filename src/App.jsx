@@ -1,45 +1,44 @@
-
 import { useState } from 'react';
-import { Button, Container, Typography } from '@mui/material';
+
+import {
+  Container,
+  Typography,
+  Box
+} from '@mui/material';
+
+import SearchBox from './SearchBox';
+import InfoBox from './InfoBox';
 import { getWeatherInfo } from './weatherService';
 
 function App() {
   const [weather, setWeather] = useState(null);
 
-  const testWeather = async () => {
+  const handleSearch = async (city) => {
     try {
-      const data = await getWeatherInfo('Hyderabad');
+      const data = await getWeatherInfo(city);
       setWeather(data);
-      console.log(data);
     } catch (error) {
       alert(error.message);
     }
   };
 
   return (
-    <Container sx={{ mt: 5 }}>
-      <Typography variant="h4">
-        Weather API Test
-      </Typography>
+    <Container maxWidth="sm">
+      <Box sx={{ textAlign: 'center', mt: 5 }}>
 
-      <Button
-        variant="contained"
-        onClick={testWeather}
-        sx={{ mt: 2 }}
-      >
-        Test Hyderabad Weather
-      </Button>
+        <Typography variant="h3">
+          Weather App
+        </Typography>
 
-      {weather && (
-        <div>
-          <Typography>City: {weather.city}</Typography>
-          <Typography>Country: {weather.country}</Typography>
-          <Typography>Temperature: {weather.temperature} °C</Typography>
-          <Typography>Humidity: {weather.humidity}%</Typography>
-          <Typography>Wind Speed: {weather.windSpeed} m/s</Typography>
-          <Typography>Description: {weather.description}</Typography>
-        </div>
-      )}
+        <Typography variant="h5" sx={{ mt: 3, mb: 2 }}>
+          Search Weather
+        </Typography>
+
+        <SearchBox onSearch={handleSearch} />
+
+        <InfoBox weather={weather} />
+
+      </Box>
     </Container>
   );
 }
