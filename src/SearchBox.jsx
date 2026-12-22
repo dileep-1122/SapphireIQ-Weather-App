@@ -3,7 +3,7 @@ import { useState } from "react";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 
-function SearchBox({ onSearch }) {
+function SearchBox({ onSearch, loading }) {
   const [city, setCity] = useState("");
 
   const handleSubmit = (event) => {
@@ -31,12 +31,15 @@ function SearchBox({ onSearch }) {
       />
 
       <Button
-        type="submit"
-        variant="contained"
-        sx={{ mt: 2 }}
-      >
-        Search Weather
-      </Button>
+  type="submit"
+  variant="contained"
+  sx={{ mt: 2 }}
+  disabled={loading}
+>
+  {loading ? 'Searching...' : 'Search Weather'}
+</Button>
+
+  
     </form>
   );
 }

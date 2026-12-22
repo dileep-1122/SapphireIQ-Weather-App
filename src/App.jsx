@@ -3,7 +3,8 @@ import { useState } from 'react';
 import {
   Container,
   Typography,
-  Box
+  Box,
+  CircularProgress
 } from '@mui/material';
 
 import SearchBox from './SearchBox';
@@ -13,8 +14,14 @@ import { getWeatherInfo } from './weatherService';
 function App() {
   const [weather, setWeather] = useState(null);
   const [searchHistory, setSearchHistory] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSearch = async (city) => {
+    setLoading(true);
+    setError('');
+    setWeather(null);
+
     try {
       const data = await getWeatherInfo(city);
 
@@ -26,7 +33,10 @@ function App() {
       ]);
 
     } catch (error) {
-      alert(error.message);
+      setError(error.message);
+
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -43,10 +53,45 @@ function App() {
           Search Weather
         </Typography>
 
-        <SearchBox onSearch={handleSearch} />
+        <SearchBox
+          onSearch={handleSearch}
+          loading={loading}
+        />
 
-        <InfoBox weather={weather} />
+        {/* Loading Indicator */}
+        {loading && (
+          <Box sx={{ mt: 3 }}>
+            <CircularProgress />
 
+            <Typography sx={{ mt: 1 }}>
+              Loading weather data...
+            </Typography>
+          </Box>
+        )}
+
+        {/* Error Message */}
+        {error && (
+          <Typography color="error" sx={{ mt: 2 }}>
+            {error}
+          </Typography>
+        )}
+
+        {/* Weather Information and Dynamic Message */}
+        {!loading && !error && weather && (
+          <>
+            <InfoBox weather={weather} />
+
+            <Typography sx={{ mt: 2 }} variant="h6">
+              {weather.temperature > 30
+                ? 'It is hot today! Stay hydrated.'
+                : weather.temperature < 20
+                ? 'The weather is cool today!'
+                : 'The weather is pleasant today!'}
+            </Typography>
+          </>
+        )}
+
+        {/* Search History */}
         {searchHistory.length > 0 && (
           <Box sx={{ mt: 3 }}>
 
