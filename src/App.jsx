@@ -48,12 +48,15 @@ function App() {
   return (
     <Container
   maxWidth={false}
+  disableGutters
   sx={{
     minHeight: '100vh',
     width: '100%',
+    maxWidth: 'none',
     py: 5,
+    px: 2,
     background: 'linear-gradient(135deg, #ffc837 0%, #ff8008 100%)',
-    boxSizing: 'border-box',
+
   }}
 >
       <Box sx={{ textAlign: 'center', mt: 3 }}>
