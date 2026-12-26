@@ -1,16 +1,83 @@
-# React + Vite
+# Weather App 🌦️
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## About the Project
 
-Currently, two official plugins are available:
+This is my Real-Time Weather App project, developed using React as part of my SapphireIQ Frontend Development Internship.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This application helps users check the current weather of different cities by entering a city name.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Search weather details using a city name.
+- Display temperature.
+- Show humidity and wind speed.
+- Display current weather conditions.
+- Show loading message while fetching data.
+- Display an error message for invalid city names.
+- Save recently searched cities in search history.
+- Show weather information dynamically.
 
-## Expanding the ESLint configuration
+## Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React.js
+- Vite
+- Material UI
+- JavaScript
+- CSS
+- OpenWeatherMap API
+
+## How to Run the Project
+
+1. Clone this repository.
+
+```bash
+git clone https://github.com/dileep-1122/SapphireIQ-Weather-App.git
+```
+
+2. Open the project folder.
+
+```bash
+cd SapphireIQ-Weather-App
+```
+
+3. Install the required packages.
+
+```bash
+npm install
+```
+
+4. Create a `.env.local` file and add your OpenWeatherMap API key.
+
+```env
+VITE_WEATHER_API_KEY=your_api_key_here
+```
+
+5. Start the project.
+
+```bash
+npm run dev
+```
+
+6. Open the local URL displayed in the terminal.
+
+## Build Command
+
+```bash
+npm run build
+```
+
+## Weather API
+
+OpenWeatherMap API: https://openweathermap.org/api
+
+## Developer
+
+Dileep Gollamandala
+
+## GitHub Repository
+
+https://github.com/dileep-1122/SapphireIQ-Weather-App
+
+---
+
+This project was developed as part of my Frontend Development Internship at SapphireIQ.
