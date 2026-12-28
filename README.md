@@ -49,7 +49,7 @@ npm install
 4. Create a `.env.local` file and add your OpenWeatherMap API key.
 
 ```env
-VITE_WEATHER_API_KEY=your_api_key_here
+VITE_WEATHER_API_KEY=My_API_key
 ```
 
 5. Start the project.
